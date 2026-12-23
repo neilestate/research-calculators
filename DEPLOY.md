@@ -6,6 +6,10 @@ https://neilestate.github.io/research-calculators/
 - dose-planner.html — NEW tool (concentration, per-injection draw, doses per vial, duration table)
 - unit-converter.html — NEW tool (mg/mL ↔ µg/mL ↔ ng/µL ↔ % w/v)
 - storage-reference.html — NEW quick-reference cards
+- object-eraser.html — NEW: in-browser brush-mask object/text eraser (multi-scale push-pull fill +
+  anisotropic diffusion, core unit-tested headlessly: no NaNs, gradient reconstruction err ~8 gray levels
+  on synthetic tests; runs ~ms on small regions). Privacy-first positioning: YOUR images only, nothing
+  uploaded. Phase-2 option: LaMa backend for large-area inpainting (Replicate token or self-host).
 - Repo: github.com/neilestate/research-calculators (main → GitHub Pages, root)
 - All pages carry research-use-only framing + JSON-LD (WebApplication/FAQPage), no products, no checkout.
 
