@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concentration Unit Converter — research reference tool</title>
+<meta name="description" content="Convert between mg/mL, µg/mL, ng/µL and % (w/v) instantly. Research-use reference tool — education only.">
+<link rel="canonical" href="https://peptidecalculate.github.io-replace-me/unit-converter.html">
+<style>
+:root{--bg:#F7F8FA;--card:#fff;--text:#17202A;--muted:#667085;--border:#E4E7EC;--blue:#2563EB;--soft:#EFF6FF;--shadow:0 10px 30px rgba(16,24,40,.07)}
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main,footer{max-width:600px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;gap:10px;padding:16px 0}
+header .logo{width:30px;height:30px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+header .brand{font-weight:700}header a{margin-left:auto;font-size:14px}
+a{color:var(--blue);text-decoration:none}
+h1{font-size:24px;margin:12px 0 4px}.sub{color:var(--muted);margin:0 0 18px;font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:15px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tile{background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:12px}
+.tile .u{font-size:12px;color:var(--muted);font-weight:600}
+.tile .v{font-size:20px;font-weight:700;margin-top:2px;word-break:break-all}
+.notice{background:#FFF7ED;border:1px solid #FED7AA;color:#7C2D12;border-radius:12px;padding:10px 12px;font-size:12.5px;margin:14px 0}
+.ref{font-size:13.5px;color:var(--muted)}
+footer{color:var(--muted);font-size:12.5px;padding:24px 18px 40px;max-width:600px;margin:0 auto}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Concentration Unit Converter","applicationCategory":"EducationalApplication","operatingSystem":"Any (browser)","description":"Convert mg/mL, µg/mL, ng/µL and % (w/v) concentration units instantly. Education only, no sales.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header><div class="logo">S</div><div class="brand">SubQ Research Tools</div><a href="index.html">← Tools</a></header>
+<main>
+<h1>Concentration Unit Converter</h1>
+<p class="sub">Instant conversions between the concentration units used on research datasheets.</p>
+<div class="notice"><strong>Research use only.</strong> Educational reference — not medical advice. Always defer to the supplier datasheet.</div>
+<div class="card">
+<div class="row">
+<div><label>Amount</label><input id="q" type="number" step="any" value="1"></div>
+<div><label>Unit</label><select id="unit">
+<option value="mgml">mg/mL</option>
+<option value="ugml">µg/mL</option>
+<option value="ngul">ng/µL</option>
+<option value="pct">% (w/v)</option>
+</select></div>
+</div>
+</div>
+<div class="grid">
+<div class="tile"><div class="u">mg/mL</div><div class="v" id="mgml">—</div></div>
+<div class="tile"><div class="u">µg/mL</div><div class="v" id="ugml">—</div></div>
+<div class="tile"><div class="u">ng/µL</div><div class="v" id="ngul">—</div></div>
+<div class="tile"><div class="u">% (w/v)</div><div class="v" id="pct">—</div></div>
+</div>
+<p class="ref"><strong>Reference relations:</strong> 1 mg/mL = 1000 µg/mL = 1 µg/µL = 0.1% (w/v). A 1% (w/v) solution contains 10 mg of compound per mL of solution.</p>
+</main>
+<footer>SubQ Research Tools · Research-use reference only — not medical advice. · <a href="index.html">All tools</a></footer>
+<script>
+function conv(){
+  const q = parseFloat(document.getElementById('q').value);
+  const u = document.getElementById('unit').value;
+  let mgml;
+  if (u === 'mgml') mgml = q; else if (u === 'ugml') mgml = q/1000; else if (u === 'ngul') mgml = q/1000; else if (u === 'pct') mgml = q*10; else mgml = NaN;
+  const f = 6;
+  document.getElementById('mgml').textContent = isNaN(mgml) ? '—' : mgml.toFixed(Math.max(0, Math.min(6, f)));
+  document.getElementById('ugml').textContent = isNaN(mgml) ? '—' : (mgml*1000).toPrecision(8).replace(/\.?0+$/,'');
+  document.getElementById('ngul').textContent = isNaN(mgml) ? '—' : mgml.toPrecision(8).replace(/\.?0+$/,'');
+  document.getElementById('pct').textContent = isNaN(mgml) ? '—' : (mgml/10).toPrecision(8).replace(/\.?0+$/,'');
+}
+document.getElementById('q').addEventListener('input', conv);
+document.getElementById('unit').addEventListener('change', conv);
+conv();
+</script>
+</body>
+</html>
